@@ -1,90 +1,78 @@
-* docker_container_mem
-    * total_pgmafault
-    * cache
-    * mapped_file
-    * total_inactive_file
-    * pgpgout
-    * rss
-    * total_mapped_file
-    * writeback
-    * unevictable
-    * pgpgin
-    * total_unevictable
-    * pgmajfault
-    * total_rss
-    * total_rss_huge
-    * total_writeback
-    * total_inactive_anon
-    * rss_huge
-    * hierarchical_memory_limit
-    * total_pgfault
-    * total_active_file
-    * active_anon
-    * total_active_anon
-    * total_pgpgout
-    * total_cache
-    * inactive_anon
-    * active_file
-    * pgfault
-    * inactive_file
-    * total_pgpgin
-    * max_usage
-    * usage
-    * failcnt
-    * limit
-    * container_id
-* docker_container_cpu
-    * throttling_periods
-    * throttling_throttled_periods
-    * throttling_throttled_time
-    * usage_in_kernelmode
-    * usage_in_usermode
-    * usage_system
-    * usage_total
-    * usage_percent
-    * container_id
-* docker_container_net
-    * rx_dropped
-    * rx_bytes
-    * rx_errors
-    * tx_packets
-    * tx_dropped
-    * rx_packets
-    * tx_errors
-    * tx_bytes
-    * container_id
-* docker_container_blkio
-    * io_service_bytes_recursive_async
-    * io_service_bytes_recursive_read
-    * io_service_bytes_recursive_sync
-    * io_service_bytes_recursive_total
-    * io_service_bytes_recursive_write
-    * io_serviced_recursive_async
-    * io_serviced_recursive_read
-    * io_serviced_recursive_sync
-    * io_serviced_recursive_total
-    * io_serviced_recursive_write
-    * container_id
-* docker_
-    * n_used_file_descriptors
-    * n_cpus
-    * n_containers
-    * n_containers_running
-    * n_containers_stopped
-    * n_containers_paused
-    * n_images
-    * n_goroutines
-    * n_listener_events
-    * memory_total
-    * pool_blocksize
-* docker_data
-    * available
-    * total
-    * used
-* docker_metadata
-    * available
-    * total
-    * used
-* docker_swarm
-    * tasks_desired
-    * tasks_running
+- docker_container_mem
+    - pgfault, total_pgfault, pgmajfault, total_pgmafault
+      - Indicate the number of times that a process of the cgroup triggered a “page fault” and a “major fault”, respectively. A page fault happens when a process accesses a part of its virtual memory space which is nonexistent or protected. The former can happen if the process is buggy and tries to access an invalid address (it is sent a SIGSEGV signal, typically killing it with the famous Segmentation fault message). The latter can happen when the process reads from a memory zone which has been swapped out, or which corresponds to a mapped file: in that case, the kernel loads the page from disk, and let the CPU complete the memory access. It can also happen when the process writes to a copy-on-write memory zone: likewise, the kernel preempts the process, duplicate the memory page, and resume the write operation on the process own copy of the page. “Major” faults happen when the kernel actually needs to read the data from disk. When it just duplicates an existing page, or allocate an empty page, it’s a regular (or “minor”) fault.
+    - cache, total_cache
+      - The amount of memory used by the processes of this control group that can be associated precisely with a block on a block device. When you read from and write to files on disk, this amount increases. This is the case if you use “conventional” I/O (open, read, write syscalls) as well as mapped files (with mmap). It also accounts for the memory used by tmpfs mounts, though the reasons are unclear.
+    - mapped_file, total_mapped_file
+      - Indicates the amount of memory mapped by the processes in the control group. It doesn’t give you information about how much memory is used; it rather tells you how it is used.
+    - rss, total_rss, rss_huge, total_rss_huge
+      - The amount of memory that doesn’t correspond to anything on disk: stacks, heaps, and anonymous memory maps.
+    - unevictable, total_unevictable
+      - The amount of memory that cannot be reclaimed; generally, it accounts for memory that has been “locked” with mlock. It is often used by crypto frameworks to make sure that secret keys and other sensitive material never gets swapped out to disk.
+    - limit, hierarchical_memory_limit
+      - These are not really metrics, but a reminder of the limits applied to this cgroup. The first one indicates the maximum amount of physical memory that can be used by the processes of this control group; the second one indicates the maximum amount of RAM+swap.
+    - active_anon, total_active_anon, inactive_anon, total_inactive_anon
+      - The amount of anonymous memory that has been identified has respectively active and inactive by the kernel. “Anonymous” memory is the memory that is not linked to disk pages. In other words, that’s the equivalent of the rss counter described above. In fact, the very definition of the rss counter is active_anon + inactive_anon - tmpfs (where tmpfs is the amount of memory used up by tmpfs filesystems mounted by this control group). Now, what’s the difference between “active” and “inactive”? Pages are initially “active”; and at regular intervals, the kernel sweeps over the memory, and tags some pages as “inactive”. Whenever they are accessed again, they are immediately retagged “active”. When the kernel is almost out of memory, and time comes to swap out to disk, the kernel swaps “inactive” pages.
+    - active_file, total_active_file, inactive_file, total_inactive_file
+      - Cache memory, with active and inactive similar to the anon memory above. The exact formula is cache = active_file + inactive_file + tmpfs. The exact rules used by the kernel to move memory pages between active and inactive sets are different from the ones used for anonymous memory, but the general principle is the same. When the kernel needs to reclaim memory, it is cheaper to reclaim a clean (=non modified) page from this pool, since it can be reclaimed immediately (while anonymous pages and dirty/modified pages need to be written to disk first).
+    - writeback, total_writeback
+    - pgpgin, total_pgpgin, pgpgout, total_pgpgout
+    - usage, max_usage
+    - container_id
+    - failcnt
+
+- docker_container_cpu
+    - throttling_periods
+    - throttling_throttled_periods
+    - throttling_throttled_time
+    - usage_in_kernelmode
+    - usage_in_usermode
+    - usage_system
+    - usage_total
+    - usage_percent
+    - container_id
+- docker_container_net
+    - rx_dropped
+    - rx_bytes
+    - rx_errors
+    - tx_packets
+    - tx_dropped
+    - rx_packets
+    - tx_errors
+    - tx_bytes
+    - container_id
+- docker_container_blkio
+    - io_service_bytes_recursive_async
+    - io_service_bytes_recursive_read
+    - io_service_bytes_recursive_sync
+    - io_service_bytes_recursive_total
+    - io_service_bytes_recursive_write
+    - io_serviced_recursive_async
+    - io_serviced_recursive_read
+    - io_serviced_recursive_sync
+    - io_serviced_recursive_total
+    - io_serviced_recursive_write
+    - container_id
+- docker_
+    - n_used_file_descriptors
+    - n_cpus
+    - n_containers
+    - n_containers_running
+    - n_containers_stopped
+    - n_containers_paused
+    - n_images
+    - n_goroutines
+    - n_listener_events
+    - memory_total
+    - pool_blocksize
+- docker_data
+    - available
+    - total
+    - used
+- docker_metadata
+    - available
+    - total
+    - used
+- docker_swarm
+    - tasks_desired
+    - tasks_running
