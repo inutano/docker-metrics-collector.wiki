@@ -1,0 +1,90 @@
+* docker_container_mem
+    * total_pgmafault
+    * cache
+    * mapped_file
+    * total_inactive_file
+    * pgpgout
+    * rss
+    * total_mapped_file
+    * writeback
+    * unevictable
+    * pgpgin
+    * total_unevictable
+    * pgmajfault
+    * total_rss
+    * total_rss_huge
+    * total_writeback
+    * total_inactive_anon
+    * rss_huge
+    * hierarchical_memory_limit
+    * total_pgfault
+    * total_active_file
+    * active_anon
+    * total_active_anon
+    * total_pgpgout
+    * total_cache
+    * inactive_anon
+    * active_file
+    * pgfault
+    * inactive_file
+    * total_pgpgin
+    * max_usage
+    * usage
+    * failcnt
+    * limit
+    * container_id
+* docker_container_cpu
+    * throttling_periods
+    * throttling_throttled_periods
+    * throttling_throttled_time
+    * usage_in_kernelmode
+    * usage_in_usermode
+    * usage_system
+    * usage_total
+    * usage_percent
+    * container_id
+* docker_container_net
+    * rx_dropped
+    * rx_bytes
+    * rx_errors
+    * tx_packets
+    * tx_dropped
+    * rx_packets
+    * tx_errors
+    * tx_bytes
+    * container_id
+* docker_container_blkio
+    * io_service_bytes_recursive_async
+    * io_service_bytes_recursive_read
+    * io_service_bytes_recursive_sync
+    * io_service_bytes_recursive_total
+    * io_service_bytes_recursive_write
+    * io_serviced_recursive_async
+    * io_serviced_recursive_read
+    * io_serviced_recursive_sync
+    * io_serviced_recursive_total
+    * io_serviced_recursive_write
+    * container_id
+* docker_
+    * n_used_file_descriptors
+    * n_cpus
+    * n_containers
+    * n_containers_running
+    * n_containers_stopped
+    * n_containers_paused
+    * n_images
+    * n_goroutines
+    * n_listener_events
+    * memory_total
+    * pool_blocksize
+* docker_data
+    * available
+    * total
+    * used
+* docker_metadata
+    * available
+    * total
+    * used
+* docker_swarm
+    * tasks_desired
+    * tasks_running
